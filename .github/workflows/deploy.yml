@@ -1,0 +1,61 @@
+name: Sync and publish portfolio
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 * * * *'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: portfolio-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Fetch public data and validate
+        env:
+          PORTFOLIO_API_URL: ${{ secrets.PORTFOLIO_API_URL }}
+        run: |
+          set -eu
+          test -n "$PORTFOLIO_API_URL" || { echo 'Set the PORTFOLIO_API_URL repository secret first.'; exit 1; }
+          mkdir -p _site
+          cp index.html _site/index.html
+          curl --fail --silent --show-error --location --retry 2 --connect-timeout 20 --max-time 180 --get --data-urlencode 'format=json' "$PORTFOLIO_API_URL" -o _site/data.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          try:
+              payload = json.loads(Path('_site/data.json').read_text(encoding='utf-8'))
+              assert payload['version'] == 1
+              assert isinstance(payload['profile'], str)
+              assert isinstance(payload['cards'], list)
+              fields = ('category', 'title', 'description', 'summary', 'imageUrl')
+              assert all(isinstance(c, dict) and all(isinstance(c.get(k), str) for k in fields) for c in payload['cards'])
+          except (ValueError, KeyError, AssertionError, TypeError):
+              raise SystemExit('Invalid portfolio JSON. Check the public Apps Script deployment and permissions.')
+          print(f"Validated {len(payload['cards'])} public cards.")
+          if not payload['profile']:
+              print('Warning: profile image was unavailable; the placeholder will appear.')
+          PY
+      - name: Upload Pages files
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - name: Deploy Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
