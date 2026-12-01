@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>나의 스펙 포트폴리오</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;600;700&family=Black+Han+Sans&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --main-bg: #fffbf5; 
+            --glass-bg: rgba(255, 255, 255, 0.85); 
+            --glass-border: rgba(255, 159, 28, 0.2);
+            --text-main: #333333; 
+            --text-sub: #666666;
+            --accent-1: #ff9f1c; 
+            --accent-2: #ffbf69; 
+            --accent-3: #ffd54f; 
+        }
+        
+        * { box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Pretendard', sans-serif; 
+            background: var(--main-bg); 
+            color: var(--text-main); 
+            margin: 0; padding: 0; min-height: 100vh; overflow-x: hidden; position: relative;
+        }
+
+        .bg-orb { position: absolute; border-radius: 50%; filter: blur(100px); z-index: -1; animation: float 10s infinite ease-in-out alternate; }
+        .orb-1 { top: -10%; left: -10%; width: 50vw; height: 50vw; background: rgba(255, 159, 28, 0.15); }
+        .orb-2 { bottom: -10%; right: -10%; width: 60vw; height: 60vw; background: rgba(255, 213, 79, 0.2); animation-delay: -5s; }
+        @keyframes float { 0% { transform: translateY(0) scale(1); } 100% { transform: translateY(50px) scale(1.1); } }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+
+        .hero { text-align: center; padding: 50px 20px; margin-bottom: 20px; }
+        
+        .hero img { 
+            width: 150px; height: 150px; border-radius: 50%; object-fit: cover; 
+            border: 4px solid #fff; box-shadow: 0 10px 25px rgba(255, 159, 28, 0.3); 
+            margin-bottom: 24px; 
+            animation: popIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+        }
+        @keyframes popIn { 
+            0% { opacity: 0; transform: scale(0.6) translateY(-20px); } 
+            100% { opacity: 1; transform: scale(1) translateY(0); } 
+        }
+
+        .profile-note { font-size: 0.82rem; color: #a45b28; margin: -12px 0 16px; }
+        .hero h1 { 
+            font-family: 'Black Han Sans', sans-serif;
+            font-size: 3.2rem; 
+            font-weight: 400; 
+            margin: 0 0 14px 0; 
+            letter-spacing: 1px;
+            background: linear-gradient(90deg, #f57c00, #ffb300, #ff9f1c, #f57c00); 
+            background-size: 300% auto;
+            -webkit-background-clip: text; 
+            background-clip: text;
+            color: transparent; 
+            filter: drop-shadow(0 4px 12px rgba(255, 159, 28, 0.35));
+            animation: gradientShift 4s ease-in-out infinite, riseIn 0.9s ease-out 0.15s both;
+        }
+        @keyframes gradientShift { 
+            0% { background-position: 0% 50%; } 
+            50% { background-position: 100% 50%; } 
+            100% { background-position: 0% 50%; } 
+        }
+        @keyframes riseIn { 
+            0% { opacity: 0; transform: translateY(16px); } 
+            100% { opacity: 1; transform: translateY(0); } 
+        }
+
+        .hero p { 
+            font-size: 1.15rem; color: var(--text-sub); font-weight: 600; 
+            letter-spacing: 0.3px;
+            animation: riseIn 0.9s ease-out 0.35s both;
+        }
+
+        .controls { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 40px; }
+        .filter-btn { background: #ffffff; border: 1px solid #e0e0e0; color: var(--text-main); padding: 12px 24px; border-radius: 30px; font-size: 1rem; cursor: pointer; transition: all 0.3s ease; font-weight: 600; box-shadow: 0 2px 10px rgba(0,0,0,0.02);}
+        .filter-btn:hover { background: #fafafa; box-shadow: 0 4px 15px rgba(255, 159, 28, 0.15); transform: translateY(-2px); }
+        .filter-btn.active { background: #fff5e6; border-color: var(--accent-1); color: #d84315; }
+        
+
+        .card-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 30px; }
+        .card { background: var(--glass-bg); backdrop-filter: blur(16px); border: 1px solid var(--glass-border); border-radius: 20px; padding: 20px; transition: all 0.3s ease; cursor: pointer; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.04); }
+        .card:hover { transform: translateY(-8px); border-color: var(--accent-2); box-shadow: 0 15px 35px rgba(255, 159, 28, 0.12); }
+        .card img { width: 100%; height: 180px; object-fit: cover; border-radius: 12px; margin-bottom: 20px; }
+        
+        .tag { display: inline-block; padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; margin-bottom: 12px; }
+        .tag.학업 { background: #fff3e0; color: #ef6c00; border: 1px solid #ffe0b2; }
+        .tag.자격증 { background: #fdf5e6; color: #8d6e63; border: 1px solid #efebe9; }
+        .tag.경험 { background: #fff8e1; color: #f57f17; border: 1px solid #ffecb3; }
+        
+        .card h3 { font-size: 1.3rem; margin: 0 0 12px 0; font-weight: 700; line-height: 1.4; color: #3e2723;}
+        .card p.summary { font-size: 0.95rem; color: #5d4037; line-height: 1.6; margin: 0; white-space: pre-line;}
+
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); backdrop-filter: blur(5px); z-index: 100; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s ease; }
+        .modal-overlay.active { display: flex; opacity: 1; }
+        .modal-content { background: #ffffff; border: 1px solid #f5f5f5; padding: 40px; border-radius: 24px; max-width: 600px; width: 90%; max-height: 90vh; overflow-y: auto; position: relative; transform: scale(0.95); transition: transform 0.3s ease; box-shadow: 0 20px 60px rgba(0,0,0,0.15); }
+        .modal-overlay.active .modal-content { transform: scale(1); }
+        .close-btn { position: absolute; top: 20px; right: 24px; font-size: 28px; cursor: pointer; color: #bdbdbd; transition: color 0.2s;}
+        .close-btn:hover { color: #424242; }
+
+        #detailImg { width: 100%; border-radius: 16px; margin-bottom: 24px; object-fit: cover; max-height: 300px; }
+        #detailTitle { font-size: 1.8rem; margin-bottom: 10px; color: #3e2723; }
+        #detailDesc { font-size: 1.05rem; color: #555; line-height: 1.8; white-space: pre-wrap; margin-bottom: 30px; }
+
+
+        
+        .loader { display: none; text-align: center; font-size: 1.2rem; margin: 40px 0; color: var(--accent-1); font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <div class="container">
+        <div class="hero">
+            <img id="profilePhoto" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTYwIj48cmVjdCB3aWR0aD0iMTYwIiBoZWlnaHQ9IjE2MCIgZmlsbD0iI2ZmZjNlMCIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjI4IiBmaWxsPSIjZDdhMTZhIi8+PHBhdGggZD0iTTI1IDE1MGMwLTM1IDI0LTU1IDU1LTU1czU1IDIwIDU1IDU1IiBmaWxsPSIjZDdhMTZhIi8+PC9zdmc+" alt="프로필 사진">
+            <h1>김지훈입니다</h1>
+            <p>글로벌 통찰과 데이터 분석력을 겸비한 시장 개척형 인재</p>
+        </div>
+
+        <div class="controls">
+            <button class="filter-btn active" onclick="filterCards('전체', this)">전체보기</button>
+            <button class="filter-btn" onclick="filterCards('학업', this)">학업</button>
+            <button class="filter-btn" onclick="filterCards('자격증', this)">자격증</button>
+            <button class="filter-btn" onclick="filterCards('경험', this)">경험</button>
+        </div>
+
+        <div id="loadingText" class="loader">데이터를 불러오는 중입니다... 💛</div>
+        <div class="card-container" id="cardContainer"></div>
+    </div>
+
+    <!-- 상세 보기 모달 -->
+    <div id="detailModal" class="modal-overlay" onclick="closeModal('detailModal')">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="close-btn" onclick="closeModal('detailModal')">&times;</span>
+            <span id="detailTag" class="tag"></span>
+            <h2 id="detailTitle"></h2>
+            <img id="detailImg" alt="기록 이미지">
+            <p id="detailDesc"></p>
+        </div>
+    </div>
+
+
+    <script>
+        let allCardsData = []; 
+
+        const PROFILE_PLACEHOLDER = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTYwIj48cmVjdCB3aWR0aD0iMTYwIiBoZWlnaHQ9IjE2MCIgZmlsbD0iI2ZmZjNlMCIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjI4IiBmaWxsPSIjZDdhMTZhIi8+PHBhdGggZD0iTTI1IDE1MGMwLTM1IDI0LTU1IDU1LTU1czU1IDIwIDU1IDU1IiBmaWxsPSIjZDdhMTZhIi8+PC9zdmc+';
+        const COVER_PLACEHOLDER = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNDUwIj48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjQ1MCIgZmlsbD0iI2ZmZjNlMCIvPjxjaXJjbGUgY3g9IjQwMCIgY3k9IjIyNSIgcj0iODYiIGZpbGw9IiNmZmJmNjkiLz48cGF0aCBkPSJNMzUwIDIyNWgxMDBNNDAwIDE3NXYxMDAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+';
+
+        function loadProfile(value) {
+            const img = document.getElementById('profilePhoto');
+            const showFallback = () => {
+                img.onerror = null;
+                img.src = PROFILE_PLACEHOLDER;
+            };
+            const url = String(value || '');
+            if (!/^data:image\/(jpeg|png|webp|gif|bmp);base64,[A-Za-z0-9+/=]+$/.test(url)) {
+                showFallback();
+                return;
+            }
+            img.onerror = showFallback;
+            img.src = url;
+        }
+
+        function setCover(img, value) {
+            const url = String(value || '');
+            img.onerror = () => { img.onerror = null; img.src = COVER_PLACEHOLDER; };
+            const safeImage = /^https:\/\//i.test(url) || /^data:image\/(jpeg|png|webp|gif|bmp);base64,[A-Za-z0-9+/=]+$/.test(url);
+            img.src = safeImage ? url : COVER_PLACEHOLDER;
+        }
+
+        function setTag(el, category) {
+            el.textContent = String(category || '');
+            el.className = 'tag';
+            if (['학업', '자격증', '경험'].includes(category)) el.classList.add(category);
+        }
+
+        window.addEventListener('DOMContentLoaded', async () => {
+            document.getElementById('loadingText').style.display = 'block';
+            try {
+                const response = await fetch('./data.json', { cache: 'no-cache' });
+                if (!response.ok) throw new Error('HTTP ' + response.status);
+                const data = await response.json();
+                if (data.version !== 1 || !Array.isArray(data.cards)) throw new Error('Invalid data');
+                loadProfile(data.profile);
+                onDataLoaded(data.cards);
+            } catch (err) {
+                console.error(err);
+                document.getElementById('loadingText').style.display = 'none';
+                document.getElementById('cardContainer').textContent = '포트폴리오를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.';
+            }
+        });
+
+        function onDataLoaded(data) {
+            document.getElementById('loadingText').style.display = 'none';
+            allCardsData = data;
+            const active = document.querySelector('.filter-btn.active');
+            const category = active && active.textContent.trim();
+            renderCards(!category || category === '전체보기' ? allCardsData : allCardsData.filter(item => item.category === category));
+        }
+
+        function renderCards(data) {
+            const container = document.getElementById('cardContainer');
+            container.innerHTML = '';
+            
+            if(data.length === 0) {
+                container.innerHTML = '<p style="text-align:center; grid-column:1/-1; color:#9e9e9e;">등록된 기록이 없습니다.</p>';
+                return;
+            }
+
+            data.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'card';
+                div.onclick = () => openDetailModal(item);
+                const img = document.createElement('img');
+                img.alt = '기록 이미지';
+                img.loading = 'lazy';
+                setCover(img, item.imageUrl);
+                const tag = document.createElement('span');
+                setTag(tag, item.category);
+                const title = document.createElement('h3');
+                title.textContent = item.title || '';
+                const summary = document.createElement('p');
+                summary.className = 'summary';
+                summary.textContent = item.summary || '';
+                div.append(img, tag, title, summary);
+                container.appendChild(div);
+            });
+        }
+
+        function filterCards(category, btnElement) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+
+            if (category === '전체') {
+                renderCards(allCardsData);
+            } else {
+                const filtered = allCardsData.filter(item => item.category === category);
+                renderCards(filtered);
+            }
+        }
+
+        function openDetailModal(item) {
+            setTag(document.getElementById('detailTag'), item.category);
+            document.getElementById('detailTitle').innerText = item.title;
+            setCover(document.getElementById('detailImg'), item.imageUrl);
+            document.getElementById('detailDesc').innerText = item.description;
+            
+            const modal = document.getElementById('detailModal');
+            modal.style.display = 'flex';
+            setTimeout(() => modal.classList.add('active'), 10);
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.remove('active');
+            setTimeout(() => modal.style.display = 'none', 300);
+        }
+
+    </script>
+</body>
+</html>
